@@ -34,6 +34,7 @@ The 0.35 threshold was chosen after viewing test-set results, so the test recall
 ## Caveats
 - The test split has only 28 positive cases. One missed case changes recall by about 3.6 points. The approximate 95% Wilson interval for recall of 27/28 is 0.82 to 0.99.
 - Results come from one train/test split with one random seed (`random_state=42`). They have not been tested on other data.
+  Missing values appear in ca (4 of 303 rows) and thal (2 of 303 rows). They are imputed inside the pipeline.
 - Not validated for clinical use.
 
 ## Usage

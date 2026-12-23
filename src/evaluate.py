@@ -17,14 +17,24 @@ def main() -> None:
     model = joblib.load(out_dir / "model.joblib")
     test_df = pd.read_csv(out_dir / "test_split.csv")
 
+    artifact_path = out_dir / "model_artifact.json"
+    cv_threshold = 0.35
+    threshold_source = "fallback_default"
+    if artifact_path.exists():
+        artifact = json.loads(artifact_path.read_text())
+        if "cv_threshold" in artifact:
+            cv_threshold = float(artifact["cv_threshold"])
+            threshold_source = "outputs/model_artifact.json"
+
     y_true = test_df["target"].to_numpy()
     X_test = test_df.drop(columns=["target"])
 
     probs = model.predict_proba(X_test)[:, 1]
     roc_auc = round(float(roc_auc_score(y_true, probs)), 4)
 
+    thresholds_to_eval = sorted({0.5, round(cv_threshold, 4)})
     thresholds = {}
-    for thr in [0.5, 0.35]:
+    for thr in thresholds_to_eval:
         preds = (probs >= thr).astype(int)
         cm = confusion_matrix(y_true, preds).tolist()
         thresholds[str(thr)] = {
@@ -43,6 +53,8 @@ def main() -> None:
     report = {
         "test_rows": int(len(test_df)),
         "test_roc_auc": roc_auc,
+        "cv_threshold": cv_threshold,
+        "threshold_source": threshold_source,
         "thresholds": thresholds,
         "error_count_at_0.5": int(len(errors)),
     }

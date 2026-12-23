@@ -1,7 +1,24 @@
 {
   "test_rows": 61,
   "test_roc_auc": 0.9665,
+  "cv_threshold": 0.27,
+  "threshold_source": "outputs/model_artifact.json",
   "thresholds": {
+    "0.27": {
+      "precision": 0.7297,
+      "recall": 0.9643,
+      "f1": 0.8308,
+      "confusion_matrix_tn_fp_fn_tp": [
+        [
+          23,
+          10
+        ],
+        [
+          1,
+          27
+        ]
+      ]
+    },
     "0.5": {
       "precision": 0.8387,
       "recall": 0.9286,
@@ -14,21 +31,6 @@
         [
           2,
           26
-        ]
-      ]
-    },
-    "0.35": {
-      "precision": 0.8182,
-      "recall": 0.9643,
-      "f1": 0.8852,
-      "confusion_matrix_tn_fp_fn_tp": [
-        [
-          27,
-          6
-        ],
-        [
-          1,
-          27
         ]
       ]
     }

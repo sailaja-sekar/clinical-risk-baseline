@@ -1,0 +1,13 @@
+{
+  "model_path": "outputs/model.joblib",
+  "selected_model": "logreg",
+  "cv_threshold": 0.27,
+  "threshold_selection": {
+    "rule": "max_f1_recall_ge_0.90_on_oof",
+    "min_recall_target": 0.9,
+    "selected_threshold": 0.27,
+    "oof_recall": 0.9009,
+    "oof_precision": 0.6993,
+    "oof_f1": 0.7874
+  }
+}
